@@ -4,8 +4,8 @@ import numpy as np
 data = pd.read_csv("clean_data.csv")
 
 # 
-data['ProdID'] = data['ProdID'].replace('-2147483648', np.nan)
-data["User's ID"] = data["User's ID"].replace('-2147483648', np.nan)
+data['ProdID'] = data['ProdID'].replace(-2147483648, np.nan)
+data["User's ID"] = data["User's ID"].replace(-2147483648, np.nan)
 
 data = data.dropna(subset=["User's ID"])
 data["User's ID"] = data["User's ID"].astype('int64')
